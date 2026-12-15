@@ -1,0 +1,291 @@
+============================================================
+TASK 2: LOAD DATA AND SPLIT
+============================================================
+
+TRAINING SET
+Size: 23503
+Mean score: 8.368340211887844
+
+TEST SET
+Size: 5876
+Mean score: 8.382062627637849
+
+WHY NO STRATIFY?
+Reviewer_Score is a continuous numerical target. Stratify is normally used to preserve class proportions in classification, not for continuous regression targets.
+
+============================================================
+TASK 3: BASELINES
+============================================================
+
+MEAN BASELINE
+Training mean: 8.368340211887844
+Test MAE: 1.3149083034951117
+Test RMSE: 1.6445350572991815
+
+MEDIAN BASELINE
+Training median: 8.8
+Test MAE: 1.256943498978897
+Test RMSE: 1.69675540288192
+
+Lower MAE: MEDIAN BASELINE
+
+============================================================
+TASK 4: FIVE REGRESSION MODELS
+============================================================
+
+--------------------------------------------------
+Model 1 - LinearRegression
+Training MAE: 0.02977338634041345
+Test MAE: 2.002505078395137
+Test RMSE: 2.599821348930223
+Test R2: -1.4993724534715285
+
+--------------------------------------------------
+Model 2 - Ridge alpha=0.1
+Training MAE: 0.26434028489063066
+Test MAE: 1.0074709389585632
+Test RMSE: 1.3048367634294005
+Test R2: 0.37041215298226704
+
+--------------------------------------------------
+Model 3 - Ridge alpha=1
+Training MAE: 0.6004458820087226
+Test MAE: 0.8970639887135704
+Test RMSE: 1.1765472719581473
+Test R2: 0.4881264016297516
+
+--------------------------------------------------
+Model 4 - Ridge alpha=10
+Training MAE: 0.8901659997127267
+Test MAE: 0.9429983927850514
+Test RMSE: 1.2319077284622209
+Test R2: 0.4388224002840525
+
+--------------------------------------------------
+Model 5 - Ridge alpha=1 stopwords
+Training MAE: 0.6333890395150398
+Test MAE: 0.9303982185353767
+Test RMSE: 1.219501780277954
+Test R2: 0.45006818581524144
+
+============================================================
+TASK 5: MODEL COMPARISON TABLE
+============================================================
+                            Model  Training MAE  Test MAE  Test RMSE   Test R2
+       Model 1 - LinearRegression      0.029773  2.002505   2.599821 -1.499372
+        Model 2 - Ridge alpha=0.1      0.264340  1.007471   1.304837  0.370412
+          Model 3 - Ridge alpha=1      0.600446  0.897064   1.176547  0.488126
+         Model 4 - Ridge alpha=10      0.890166  0.942998   1.231908  0.438822
+Model 5 - Ridge alpha=1 stopwords      0.633389  0.930398   1.219502  0.450068
+
+MAE GAPS
+                            Model  MAE Gap
+       Model 1 - LinearRegression 1.972732
+        Model 2 - Ridge alpha=0.1 0.743131
+          Model 3 - Ridge alpha=1 0.296618
+         Model 4 - Ridge alpha=10 0.052832
+Model 5 - Ridge alpha=1 stopwords 0.297009
+
+MODEL WITH LARGEST TRAIN-TEST MAE GAP
+Model 1 - LinearRegression
+MAE Gap: 1.9727316920547233
+
+============================================================
+TASK 6: METRICS BY HAND
+============================================================
+
+FIRST FIVE TEST REVIEWS
+
+Review 1
+Text: Staff at the counter were very helpful Staff in the breakfast room were not so friendly because I arrived for breakfast about 10 15am
+Actual score: 8.8
+Predicted score: 8.459338343193934
+Error: -0.3406616568060663
+Absolute error: 0.3406616568060663
+Squared error: 0.1160503644178541
+
+Review 2
+Text: The free cookie when you check in is a nice surprise
+Actual score: 9.6
+Predicted score: 8.806449528088518
+Error: -0.7935504719114821
+Absolute error: 0.7935504719114821
+Squared error: 0.6297223514709359
+
+Review 3
+Text: It is terrible
+Actual score: 2.9
+Predicted score: 5.71917274579155
+Error: 2.81917274579155
+Absolute error: 2.81917274579155
+Squared error: 7.947734970613866
+
+Review 4
+Text: Everything Classy The heating was a bit too low but eeeh
+Actual score: 9.6
+Predicted score: 9.243329948477722
+Error: -0.3566700515222774
+Absolute error: 0.3566700515222774
+Squared error: 0.127213525652904
+
+Review 5
+Text: Dinner was good with a nice menu choice Parking fees very high considering we stayed in hotel i
+Actual score: 7.1
+Predicted score: 9.549572504693236
+Error: 2.4495725046932364
+Absolute error: 2.4495725046932364
+Squared error: 6.000405455749096
+
+MANUAL MAE
+Sum absolute errors / 5
+6.759627430724612 / 5
+1.3519254861449224
+
+MANUAL RMSE
+Square root of sum squared errors / 5
+1.7216925781279686
+
+SKLEARN MAE: 1.3519254861449224
+SKLEARN RMSE: 1.7216925781279686
+
+CHECK MANUAL CALCULATIONS
+MAE matches: True
+RMSE matches: True
+
+============================================================
+TASK 7: CLIPPING PREDICTIONS
+============================================================
+
+ORIGINAL MODEL 3 PREDICTIONS
+Lowest: 1.747107789688421
+Highest: 11.600014571313096
+
+CLIPPED MODEL 3
+MAE: 0.8835223212802131
+RMSE: 1.1702834973641845
+R2: 0.4935621815135852
+Share within 1 point: 0.6511232130701157
+Percentage within 1 point: 65.11232130701157 %
+
+============================================================
+TASK 8: NEGATION
+============================================================
+
+Review: The breakfast was not good.
+Model 3 prediction: 7.042439842890439
+Model 5 prediction: 8.70337571785873
+
+Review: The hotel room was not clean.
+Model 3 prediction: 5.854942333257774
+Model 5 prediction: 8.714570040581426
+
+Review: The staff were not friendly and the service was not excellent.
+Model 3 prediction: 6.658956866662023
+Model 5 prediction: 9.997808365928234
+
+NEGATION EXPLANATION
+English stop words can remove negation words such as 'not'. This may change the meaning of a review because 'not good' can become similar to 'good'.
+
+============================================================
+TASK 9: WHAT THE MODEL LEARNED
+============================================================
+
+10 MOST NEGATIVE WORD WEIGHTS
+              Word    Weight
+              rude -5.900513
+             dirty -5.582111
+               not -5.148359
+          terrible -5.031952
+             worst -4.775309
+              poor -4.232377
+               bad -3.837527
+nothing everything -3.714450
+            broken -3.600999
+          horrible -3.572494
+
+10 MOST POSITIVE WORD WEIGHTS
+     Word   Weight
+excellent 3.166870
+  amazing 3.133921
+  perfect 2.723096
+beautiful 2.690724
+   not to 2.677110
+    great 2.672601
+fantastic 2.651038
+     best 2.519940
+  not far 2.473548
+    fault 2.425029
+
+SURPRISING WORD
+Selected word: excellent
+Weight: 3.1668699470902677
+
+THREE TRAINING REVIEWS CONTAINING THIS WORD
+- Excellent hotel friendly staff
+- Excellent location and very very comfortable Having the suite really felt special The breakfast price is a bit steep however as with Paris plenty of alternatives on every corner
+- Greate location Very cleen rooms Excellent breacfest The rooms are little bit small
+
+============================================================
+TASK 10: ERROR ANALYSIS
+============================================================
+
+AVERAGE PREDICTION FOR EACH TRUE SCORE BAND
+Rounded Score
+2.0     6.532628
+3.0     5.987660
+4.0     6.398275
+5.0     6.694072
+6.0     7.059507
+7.0     7.501984
+8.0     8.174901
+9.0     8.645127
+10.0    9.091792
+
+5 BIGGEST OVERESTIMATES
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Review  Actual  Prediction    Error
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Wifi very good All staff in the slow everything     3.8    9.756501 5.956501
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Nothing Every thing     3.3    9.129979 5.829979
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Cruel uncompromising booking staff     2.5    8.127528 5.627528
+Hello 01 01 2017 we stayed in your hotel My name NYCYPORENKO OLEKSANDR for all of your services I paid cash because on this day you have not worked for the terminal and gave an error on the next day But Yesterday 03 01 2017 years I have with your card the hotel will charge my credit card the amount of 26 60 euros I demand to explain to me the reason for this transaction and get my money back immediately Otherwise I will be forced through your bank to contact your bank and collect that amount Thank you     2.5    7.990774 5.490774
+                                                                                                                                                                                                                                                                       Stayed at London s Hilton four weeks ago free wifi Stayed two weeks ago at Budapest s Hilton free wifi But in Vienna s Hilton you have to pay for internet access Even Starbucks around the corner provide free wifi Unacceptable for a 5star hotel     2.5    7.915015 5.415015
+
+5 BIGGEST UNDERESTIMATES
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             Review  Actual  Prediction     Error
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    No regrigerator     9.6    4.960458 -4.639542
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         bed sheaths were not clean     9.2    4.683723 -4.516277
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        Room dising    10.0    6.111755 -3.888245
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 There were dirty food trays outside a lot of rooms     9.2    5.418436 -3.781564
+Great style and service Couldn t get a table for dinner in jugged Hare until 9pm Friday which was no good as we travelled a long time and the phone wasn t answered in the chiswell rooms Not great if these are the hotel eateries Looking slightly worn room 120 carpet stains and worn desk chair fabric Finally asked for a room with a bath and didn t get a reply at all in a whole week Ended up with a nice shower as it was a disabled room so large wet room but not what we wanted Check in and out queues substantial In the end I walked out and emailed the hotel about our extras The two concierge stood waiting to help should be able to check out guests and the check in process is unduly long    10.0    6.303392 -3.696608
+
+============================================================
+TASK 11: NEW HOTEL REVIEWS
+============================================================
+
+New review 1
+Text: The hotel was wonderful, the staff were friendly and the room was very clean.
+Original prediction: 9.690548905356877
+Clipped prediction: 9.690548905356877
+
+New review 2
+Text: Excellent location, comfortable bed and delicious breakfast.
+Original prediction: 9.51169712162256
+Clipped prediction: 9.51169712162256
+
+New review 3
+Text: The room was dirty, the bathroom was terrible and the staff were rude.
+Original prediction: 2.6778373849169066
+Clipped prediction: 2.6778373849169066
+
+New review 4
+Text: The hotel was noisy, the bed was uncomfortable and the service was poor.
+Original prediction: 5.387821873309269
+Clipped prediction: 5.387821873309269
+
+New review 5
+Text: The location was excellent and the staff were helpful, but the room was small and breakfast was disappointing.
+Original prediction: 7.099610042306949
+Clipped prediction: 7.099610042306949
+
+============================================================
+ALL TASKS COMPLETED
+============================================================
