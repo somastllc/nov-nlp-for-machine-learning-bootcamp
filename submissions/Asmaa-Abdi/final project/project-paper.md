@@ -110,3 +110,6 @@ Testing the trained model on four newly written messages not taken from the trai
 * **Where the model fails:** Short, ambiguous, or emotionally nuanced sentences that share vocabulary across multiple intents (such as feeling emotionally numb, isolated, or overwhelmed) remain prone to misclassification.
 * **Unseen data and scope boundaries:** The classifier operates on English text over predefined intent labels and has not been trained on multilingual code-switching, heavy slang/typos, or multi-turn dialogue history. It is a lightweight NLP classification project rather than a clinical tool.
 * **Challenges and future improvements:** Maintaining a single fair train/test split, comparing preprocessing and model families consistently, and saving only the selected model bundle were key engineering lessons. Future work could explore adding more training examples for overlapping classes like `depression` and `anger`, tuning n-gram or smoothing hyperparameters on validation data, adding confidence/fallback handling for low-certainty predictions, and evaluating pretrained transformer models if additional compute is available.
+
+
+**GitHub Repository:** [mental-health-intent-chatbot](https://github.com/Asmaa-Abdi/mental-health-intent-chatbot)
