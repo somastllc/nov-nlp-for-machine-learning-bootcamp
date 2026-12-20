@@ -1,6 +1,6 @@
 # Intelligent Product Categorization with TF-IDF and Linear SVM
 
-**Name:** Ayuub Abdirizak Jama
+**Name:** Ayuub A/risaak Jaama
 This project classifies e-commerce products as Household, Books, Electronics, or
 Clothing & Accessories from their title and description. I compared three approaches
 and selected TF-IDF + Linear SVM by macro F1 (0.9622).
